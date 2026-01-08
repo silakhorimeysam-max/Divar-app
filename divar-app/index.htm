@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="style/hedares.css" rel="stylesheet">
+<link href="style/content.css" rel="stylesheet">
+
+<script src="script/sale jason.JSON"></script>
+<script src="script/catgury.JSON "></script>
+<script src="script/withsale.js"></script>
+
+</head>
+<body id="body">
+<div class="header">
+
+    <div class="top">
+    <div class="logo"></div>
+    <div id="loc" class="loction">کل ایران</div>
+  
+
+    <div class="hide" id="SubLoc">
+      <input type="checkbox" id="allCitys">
+      <label for="allCitys">کل ایران</label>
+
+        <input type="checkbox" id="city1">
+        <label for="city1">تهران</label>
+  
+        <input type="checkbox" id="city2">
+        <label for="city2">مازندران</label>
+  
+        <input type="checkbox" id="city3">
+        <label for="city3">گلستان</label>
+  
+        <input type="checkbox" id="4">
+        <label for="4">گیلان</label>
+  
+        <input type="checkbox" id="5">
+        <label for="5">سیستان</label>
+  
+        <input type="checkbox" id="6">
+        <label for="6">شیراز</label>
+  
+        <input type="checkbox" id="7">
+        <label for="7">هرمزگان</label>
+  
+        <input type="checkbox" id="8">
+        <label for="8">لرستان</label>
+  
+        <input type="checkbox" id="9">
+        <label for="9">کردستان</label>
+  
+
+      <div class="holder">
+
+     
+        <div id="accets"> تایید</div>
+        <div id="cancel">انصراف</div>
+      </div>
+    </div>
+
+    <div class="cat">دسته‌ها</div>
+    <div class="search">
+      <input id="searchs" type="text" placeholder=" جست و جو در همه یآگهی ها">
+	  <div id="overlay" class="hide">  </div>
+	  <div id="result" class="hide">
+
+	</div>
+  </div>
+    <div class="divareman" >دیوار من</div>
+    <div class="chat">چت و تماس</div>
+    <div class="support">پشتیبانی</div>
+    <div class="adv">ثبت آگهی</div>
+
+    </div>
+
+</div>
+
+
+<div class="content">
+  <div id="holderDitil"class="hide">
+  <div   id="ditil">
+    <div class="back"onclick="showSale()">بازگشت به صفحه اصلی </div>
+    <div id="silder">  
+      <div id="galery">
+        <div class="itm">
+          <img id="a" src="img/sale/31.webp">
+        </div>
+        <div class="itm">
+          <img  id="b" src="img/sale/31-1.webp">
+        </div>
+        <div class="itm">
+          <img id="c" src="img/sale/31-2.webp">
+        </div>
+        <div class="itm">
+          <img id="d" src="img/sale/31-3.webp">
+        </div>
+      </div>
+
+<div class="holderTab">
+<div class="itmTab" >
+  <img  id="imgTabOwn" src="img/sale/31.webp"onclick="changeTab(0)">
+</div>
+<div class="itmTab" >
+  <img id="imgTabTow" src="img/sale/31-1.webp"onclick="changeTab(1)">
+</div>
+<div class="itmTab" >
+  <img  id="imgTabTree"  src="img/sale/31-2.webp"onclick="changeTab(2)">
+</div>
+<div class="itmTab" >
+  <img id="imgTabfour" src="img/sale/31-3.webp"onclick="changeTab(3)">
+</div>
+</div>
+</div>
+    <div id="top">  
+    
+    <h1 id="nameItm"></h1> 
+    <div class="hold">
+    <p id="moment"></p>
+    <p id="city"></p>
+    </div> 
+    <h2> زنک خطرهای قبل معامله</h2>
+    <div class="holder">
+      <p>کارکرد</p>
+      <p id="karkrd"></p>
+    </div>
+    <div class="holder">
+      <p>قیمت</p>
+      <p id="cash"></p>
+    </div>
+    <div class="about">توضیحات</div>
+    <div id="about"></div>
+    </div>
+
+    </div>
+<div id="gal">
+ <p> آگهی های مشابه</p>
+</div> 
+
+  </div>
+<div class=""   id="said">
+	<div class="top" id="topSaid">
+    <p onclick="allSale()">همه ی آگهی ها</p>
+    <p>دسته‌ها</p>
+
+  </div>
+
+	<div id="bottom">
+     <p>قیمت  </p>
+    <input id="MinPrice" type="text" placeholder="تومان">
+    <input id="MaxPrice" type="text" placeholder="تومان">
+    <div id="accet"> تایید</div>
+  </div>
+
+</div>
+<div id="hoderGrid">
+  <div     id="grid" > </div>
+
+</div>
+</div>
+</body>
+<script>
+
+function cleersale(){
+  let item=document.querySelectorAll("#grid>.item")
+for (let i = 0; i < item.length; i++) {
+  item[i].className="hide"
+}
+}
+// allSale
+function allSale(){
+  cleersale(); 
+  fillWithSale("grid",sale);
+}
+
+// slider
+function changeTab(Numbber){
+  pos = 100*Numbber;
+	galery.style.left = pos + "%";
+}				
+// main
+ fillWithSale("grid",sale);
+// said
+for (let i = 0; i < categorys.length; i++) {
+  let it=document.createElement("div");
+      it.className="items";
+      it.addEventListener("click",() => {filtercat(categorys[i].id);}); 
+
+   let name=document.createElement("p");
+      name.className="catName";
+      name.innerHTML=categorys[i].category
+  let ic=document.createElement("div");
+      ic.className="icon";
+
+      let im=document.createElement("img")
+      im.className="imge";
+      im.src="img/icon/"+categorys[i].pic;
+
+
+      ic.appendChild(im);
+      it.appendChild(ic);
+      it.appendChild(name);
+      topSaid.appendChild(it);
+}
+
+// filter
+accets.onclick=function(){
+  SubLoc.className="hide"
+  overlay.className="hide"
+  body.style.overflowY="";
+  
+ }
+function filtercat(cat){
+  cleersale(); 
+  filter(cat);
+};
+allCitys.onclick=function(){
+  accets.onclick=function(){
+  SubLoc.className="hide"
+  overlay.className="hide"
+  body.style.overflowY="";
+  cleersale(); 
+  fillWithSale("grid",sale);
+   loc.innerHTML="کل ایران"
+}}
+
+
+city1.onclick=function(cat){
+  let cityTeh=sale.filter(el=>el.city=="تهران");
+  accets.onclick=function(){
+  SubLoc.className="hide"
+  overlay.className="hide"
+  body.style.overflowY="";
+
+    cleersale(); 
+    fillWithSale("grid",cityTeh);
+    loc.innerHTML="تهران"
+    filter(cat)
+      
+ }
+};
+city2.onclick=function(cat){
+  let cityMaz=sale.filter(el=>el.city=="مازندران");
+  accets.onclick=function(){
+  SubLoc.className="hide"
+  overlay.className="hide"
+  body.style.overflowY="";
+    cleersale(); 
+    fillWithSale("grid",cityMaz);
+    loc.innerHTML="مازندران"
+    filter(cat)
+}
+}
+city3.onclick=function(cat){
+  let cityGol=sale.filter(el=>el.city=="گلستان");
+  accets.onclick=function(){
+  SubLoc.className="hide"
+  overlay.className="hide"
+  body.style.overflowY="";
+    cleersale(); 
+    fillWithSale("grid",cityGol);
+    loc.innerHTML="گلستان"
+    filter(cat)
+}
+}
+
+function filter(cat){
+     allCity = true;	
+     citys1 = "";	
+     citys2 = "";	
+     citys3 = "";	
+
+if(city1.checked){
+    loc.innerHTML="تهران"
+	 	citys1 = "تهران";
+	 	allCity = false;	
+ 
+	}
+	 else if(city2.checked){
+  loc.innerHTML="مازندران"
+	 	citys2 = "مازندران";
+	 	allCity = false;	
+ }
+	 else if(city3.checked){
+        loc.innerHTML="گلستان"
+	 	citys3 = "گلستان";
+	 	allCity = false;	
+	 }
+let curSale=categorys.find(el=> el.id ==cat);
+let sameCat=sale.filter(el => el.category==cat
+&&  (el.city == citys1 ||el.city == citys2||el.city == citys3 || allCity)
+);
+fillWithSale("grid",sameCat);
+
+};
+
+
+
+// search/
+searchs.onkeyup=function(){
+  body.style.overflowY="hidden";
+	overlay.className="show";
+	result.className="show";
+
+var searched= sale.filter(el => el.title.indexOf(this.value) != -1 && this.value != '');
+
+fillSearch(searched);
+}
+function fillSearch(jsondada){
+	result.innerHTML = "";
+for (let i = 0; i < jsondada.length; i++) {
+
+	let it=document.createElement("div");
+ it.className="holder";
+ it.addEventListener("click",() => {serchItm(jsondada[i].id);}); 
+ let h=document.createElement("h1");
+ h.innerHTML=jsondada[i].title;
+
+ let p1=document.createElement("p");
+ p1.innerHTML=jsondada[i].cat;
+
+ it.appendChild(h);
+ it.appendChild(p1);		
+
+result.appendChild(it);	
+
+}
+}
+// serch item
+function serchItm(itmSerch){
+  overlay.className="hide"
+  result.className="hide"
+  body.style.overflowY="";
+ let saleSerch=sale.filter(el=>el.id==itmSerch);
+   cleersale(); 
+   fillWithSale("grid",saleSerch);
+}
+
+
+function showSale(){
+
+  hoderGrid.className="show";
+  said.className="show";
+  holderDitil.className="hide";
+}
+// ditail
+function showDtail(saleId){
+  hoderGrid.className="hide";
+  said.className="hide";
+  holderDitil.className="show";
+
+let curSale=sale.find(el=>el.id==saleId);
+
+nameItm.innerHTML=curSale.title;
+moment.innerHTML=curSale.moment
+city.innerHTML= " از"  + curSale.city
+karkrd.innerHTML=curSale.performance;
+cash.innerHTML=curSale.price+"تومان";
+about.innerHTML=curSale.describe;
+a.src = "img/sale/" + curSale.pic[0];
+b.src = "img/sale/" + curSale.pic[1];
+c.src = "img/sale/" + curSale.pic[2];
+d.src = "img/sale/" + curSale.pic[3];
+
+imgTabOwn.src = "img/sale/" + curSale.pic[0];
+imgTabTow.src = "img/sale/" + curSale.pic[1];
+imgTabTree.src = "img/sale/" + curSale.pic[2];
+imgTabfour.src = "img/sale/" + curSale.pic[3];
+
+let ct=categorys.find(el=>el.id==curSale.category);
+
+let SameItmCat=sale.filter(el=> el.category==ct.id)
+let item=document.querySelectorAll("#gal>.item")
+for (let i = 0; i < item.length; i++) {
+  item[i].className="hide"
+}
+fillWithSale("gal",SameItmCat);
+}
+
+// pricefilter
+accet.onclick=function(){
+  cleersale(); 
+let filterPrice=sale.filter(el => el.price>MinPrice.value && el.price<MaxPrice.value);
+fillWithSale("grid",filterPrice);
+ }
+overlay.onclick=function(){
+	overlay.className="hide"
+	result.className="hide"
+   SubLoc.className="hide"
+  body.style.overflowY="";
+}
+
+// menuloc
+loc.onclick=function(){
+  SubLoc.className="show"
+  overlay.className="show"
+  body.style.overflowY="hidden";
+}
+</script>
+
+</html>

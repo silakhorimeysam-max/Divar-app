@@ -1,0 +1,10 @@
+var categorys=[{id:1, category:"املاک", pic:"1.png"},
+{id:2, category:"وسایل نقلیه", pic:"2.png"},
+{id:3, category:" کالای دیجیتال", pic:"3.png"},
+{id:4, category:"  خانه وآشپزخانه", pic:"4.png"},
+{id:5, category:"خدمات", pic:"5.png"},
+{id:6, category:"وسایل شخصی", pic:"6.png"},
+{id:7, category:" سرگرمی و فراقت", pic:"7.png"},
+{id:8, category:" اجتماعی", pic:"8.png"},
+{id:9, category:" تجهیزات صنعتی", pic:"9.png"},
+{id:10, category:"استخدام و کاریابی", pic:"10.png"}]
